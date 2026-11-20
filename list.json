@@ -6,5 +6,6 @@
     "MemoryMonitor": "http-service/MemoryMonitor",
     "HeaterSimulator": "smart-thermostat/HeaterSimulator",
     "SmartThermostat": "smart-thermostat/SmartThermostat",
-    "TemperatureSensor": "smart-thermostat/TemperatureSensor"
+    "TemperatureSensor": "smart-thermostat/TemperatureSensor",
+    "JournalTester": "journal-test/JournalTester"
 }   

@@ -12,7 +12,7 @@ class MemoryMonitor extends Device {
         memory: {}
     }
 
-    process() {
+    onStart() {
         // Обновляем данные раз в 1 сек
         setInterval(this.updateMemoryInfo.bind(this), 1000)
         this.render();

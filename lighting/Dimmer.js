@@ -8,8 +8,8 @@ class Dimmer extends Device {
      * */ 
     inputs() {
         return {
-            'set.level': Port.standart().description('Поставь сюда конкретную яркость (0-100)'),
-            'adjust': Port.standart().description('Добавь или убавь яркость (± число)')
+            'set.level': Port.standard().description('Поставь сюда конкретную яркость (0-100)'),
+            'adjust': Port.standard().description('Добавь или убавь яркость (± число)')
         }
     }
 
@@ -17,7 +17,7 @@ class Dimmer extends Device {
      * Отсюда выходит текущая яркость для других устройств
      * */
     outputs() {
-        return { 'level': Port.standart().description('Текущий уровень яркости') }
+        return { 'level': Port.standard().description('Текущий уровень яркости') }
     }
 
 
@@ -54,7 +54,7 @@ class Dimmer extends Device {
     /**
      * Запускается когда устройство включается
      * */ 
-    process() {
+    onStart() {
         // Ставим начальную яркость из настроек
         this.shares.brightness = this.options.initialLevel;
         this.updatePercentage();

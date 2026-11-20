@@ -7,7 +7,7 @@ class TemperatureSensor extends Device {
      * */
     outputs() {
         return {
-            'temperature': Port.standart().description('Текущая температура в °C')
+            'temperature': Port.standard().description('Текущая температура в °C')
         };
     }
 
@@ -16,7 +16,7 @@ class TemperatureSensor extends Device {
      * */
     metrics() {
         return {
-            'temp.value': Metric.inS().retentions('1s:10m, 10s:1h').description('Текущая температура')
+            'temp.value': Metric.one().descriptions('Текущая температура')
         };
     }
 
@@ -28,7 +28,7 @@ class TemperatureSensor extends Device {
     /**
      * Запускается когда устройство включается
      * */
-    process() {
+    onStart() {
         this.updateTemperature();
         setInterval(() => this.updateTemperature(), 2000);
     }

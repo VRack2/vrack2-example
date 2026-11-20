@@ -7,8 +7,8 @@ class SmartThermostat extends Device {
      * */
     inputs() {
         return {
-            'input.temperature': Port.standart().description('Текущая температура от датчика'),
-            'set.target': Port.standart().description('Установить целевую температуру')
+            'input.temperature': Port.standard().description('Текущая температура от датчика'),
+            'set.target': Port.standard().description('Установить целевую температуру')
         };
     }
 
@@ -17,7 +17,7 @@ class SmartThermostat extends Device {
      * */
     outputs() {
         return {
-            'heater.control': Port.standart().description('Сигнал управления обогревателем (true/false)')
+            'heater.control': Port.standard().description('Сигнал управления обогревателем (true/false)')
         };
     }
 
@@ -53,7 +53,7 @@ class SmartThermostat extends Device {
     /**
      * Запускается когда устройство включается
      * */
-    process() {
+    onStart() {
         if (this.storage.targetTemp !== undefined) this.shares.targetTemp = this.storage.targetTemp;
         this.render();
     }

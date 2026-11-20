@@ -11,7 +11,7 @@ class ToggleSwitch extends Device {
      * */ 
     inputs() {
         return {
-            'toggle': Port.standart().description('Сюда можно послать сигнал чтобы переключить кнопку')
+            'toggle': Port.standard().description('Сюда можно послать сигнал чтобы переключить кнопку')
         }
     }
 
@@ -20,7 +20,7 @@ class ToggleSwitch extends Device {
      * */
     outputs() {
         return {
-            'state': Port.standart().description('Отсюда выходит текущее состояние кнопки (вкл/выкл)')
+            'state': Port.standard().description('Отсюда выходит текущее состояние кнопки (вкл/выкл)')
         }
     }
 
@@ -49,7 +49,7 @@ class ToggleSwitch extends Device {
     /**
      * Этот метод запускается когда устройство включается
      *  */ 
-    process() {
+    onStart() {
         this.render(); // Показываем начальное состояние
     }
 

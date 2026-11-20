@@ -10,8 +10,8 @@ class SmartBulb extends Device {
      * */ 
     inputs() {
         return {
-            'power': Port.standart().description('Включить или выключить лампу (true/false)'),
-            'brightness': Port.standart().description('Установить яркость (0-100)')
+            'power': Port.standard().description('Включить или выключить лампу (true/false)'),
+            'brightness': Port.standard().description('Установить яркость (0-100)')
         }
     }
 
@@ -20,8 +20,8 @@ class SmartBulb extends Device {
     */
     metrics () {
         return {
-            'brightness': Metric.inS().retentions('1s:5m, 5s:30m, 1m:1d').description('Яркость'),
-            'consumption': Metric.inS().retentions('1s:5m, 5s:30m, 1m:1d').description('Потребление')
+            'brightness': Metric.one().descriptions('Яркость'),
+            'consumption': Metric.one().descriptions('Потребление')
         }
     }
 
@@ -38,7 +38,7 @@ class SmartBulb extends Device {
     /**
      * Выполняется когда устройство запускается 
      **/
-    process() {
+    onStart() {
         this.render(); // Показываем начальное состояние
         // Раз в секунду отправляем метрики потребления/яркости
         setInterval(()=>{

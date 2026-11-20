@@ -7,7 +7,7 @@ class HeaterSimulator extends Device {
      * */
     inputs() {
         return {
-            'power': Port.standart().description('Включить/выключить обогреватель')
+            'power': Port.standard().description('Включить/выключить обогреватель')
         };
     }
 
@@ -16,7 +16,7 @@ class HeaterSimulator extends Device {
      * */
     metrics() {
         return {
-            'heater.on': Metric.inS().retentions('1s:10m').description('Состояние обогревателя (0/1)')
+            'heater.on': Metric.one().descriptions('Состояние обогревателя (0/1)')
         };
     }
 
@@ -31,7 +31,7 @@ class HeaterSimulator extends Device {
     /**
      * Запускается когда устройство включается
      * */
-    process() {
+    onStart() {
         this.render();
         setInterval(() => {
             this.metric('heater.on', this.shares.isOn ? 1 : 0);

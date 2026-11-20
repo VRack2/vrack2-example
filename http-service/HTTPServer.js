@@ -42,7 +42,7 @@ class HTTPServer extends Device {
     /**
      * Метод запускается один раз при старте устройства 
     */
-    process() {
+    onStart() {
         // Запуск сервера и первая отправка онлайн данных
         this.startHTTPServer();
         this.render();
