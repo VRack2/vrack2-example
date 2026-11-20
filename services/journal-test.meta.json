@@ -1,0 +1,8 @@
+{
+  "name": "Тест журнала",
+  "group": "Сервисы",
+  "autoStart": false,
+  "autoReload": true,
+  "description": "Тестовый сервис: проверка персистентности журнала (onStop/onStart, flush на диск)",
+  "version": "1.0"
+}

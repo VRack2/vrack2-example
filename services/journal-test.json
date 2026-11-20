@@ -1,0 +1,10 @@
+{
+    "devices": [
+        {
+            "id": "Tester1",
+            "type": "vrack2-example.JournalTester",
+            "options": {  },
+            "connections": []
+        }
+    ]
+}
