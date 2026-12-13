@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "intent": "The thermostat must read the room, decide on the heater, and the heater must actually obey - every hop of Sensor -> Thermostat -> Heater visible.",
+  "points": [
+    {
+      "id": "sensor-feed-alive",
+      "claim": "TemperatureSensor keeps feeding the service: temp.value has samples in the last 10 minutes and the series is not flat.",
+      "tier": "guided",
+      "severity": "critical",
+      "kind": "freshness",
+      "evidence": [
+        { "device": "TemperatureSensor", "metric": "temp.value", "period": "now-6h:now", "precision": "5m", "func": "avg" },
+        { "device": "TemperatureSensor", "shares": ["temp"] }
+      ],
+      "rule": "no rows in the last 10 min OR a constant series => the sensor went silent; downstream state is stale, not normal",
+      "failMeans": "Every number the thermostat shows is an echo of the last sample - the room state is unknown.",
+      "since": "2026-12-05"
+    },
+    {
+      "id": "thermostat-sees-sensor",
+      "claim": "The input port is intact: SmartThermostat.currentTemp matches TemperatureSensor.temp within 0.5 C.",
+      "tier": "guided",
+      "severity": "high",
+      "kind": "correlation",
+      "evidence": [
+        { "device": "SmartThermostat", "shares": ["currentTemp", "targetTemp"] },
+        { "device": "TemperatureSensor", "shares": ["temp"] },
+        { "device": "SmartThermostat", "status": true }
+      ],
+      "rule": "currentTemp null or abs(currentTemp - temp) > 0.5 while both devices are started => the temperature hop is cut",
+      "failMeans": "The thermostat controls a temperature it no longer sees - decisions run on a frozen room.",
+      "since": "2026-12-05"
+    },
+    {
+      "id": "heater-follows-command",
+      "claim": "The heater obeys the control port: SmartThermostat.heaterOn equals HeaterSimulator.isOn.",
+      "tier": "guided",
+      "severity": "high",
+      "kind": "correlation",
+      "evidence": [
+        { "device": "SmartThermostat", "shares": ["heaterOn", "status"] },
+        { "device": "HeaterSimulator", "shares": ["isOn", "status"] }
+      ],
+      "rule": "heaterOn != isOn while the service is running => the control hop is cut; the heater burns or idles against the decision",
+      "failMeans": "The room gets colder or hotter than the thermostat believes; the shares lie by construction.",
+      "since": "2026-12-05"
+    },
+    {
+      "id": "loop-actually-cycles",
+      "claim": "With target 23.0 and a sensor oscillating 19-26, the heater must turn both ways over 6 hours: heater.on shows both 0 and 1.",
+      "tier": "eyes",
+      "severity": "low",
+      "kind": "judgement",
+      "evidence": [
+        { "device": "HeaterSimulator", "metric": "heater.on", "period": "now-6h:now", "precision": "10m", "func": "avg" },
+        { "device": "HeaterSimulator", "shares": ["isOn"] }
+      ],
+      "failMeans": "A controller that never switched in 6 hours of a swinging room never switches at all.",
+      "since": "2026-12-05"
+    }
+  ],
+  "notCovered": [
+    "Absolute comfort curve (hysteresis width is service logic, not a check).",
+    "Sensor calibration truth (the demo sensor generates its own reality)."
+  ]
+}

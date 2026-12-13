@@ -12,7 +12,7 @@ class TemperatureSensor extends Device {
     }
 
     /**
-     * Регистрируем метрику температуры для записи в VRackDB
+     * Регистрируем метрику температуры для записи в журнал
      * */
     metrics() {
         return {
